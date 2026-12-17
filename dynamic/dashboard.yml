@@ -1,0 +1,13 @@
+# Traefik's own dashboard at http://traefik.pit/ (basic auth).
+# The dashboard-auth middleware lives in users.yml, which is NOT in git: create it on
+# the host with ./set-dashboard-password.sh. Without that file Traefik refuses to
+# serve this route (404), so the dashboard is never open to everyone by accident.
+http:
+  routers:
+    dashboard:
+      rule: "Host(`traefik.pit`)"
+      entryPoints:
+        - web
+      service: api@internal
+      middlewares:
+        - dashboard-auth
