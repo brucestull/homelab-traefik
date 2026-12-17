@@ -15,7 +15,7 @@ providers:
     watch: true
 
 api:
-  dashboard: true             # on, but not routed/exposed yet (secured route added later)
+  dashboard: true             # routed with a login in dynamic/dashboard.yml
 
 log:
   level: INFO
