@@ -1,0 +1,6 @@
+# Names the HTTPS certificate covers, one per line. All must end in .pit.
+# After adding a name here, run ./make-certs.sh again.
+traefik.pit
+horror-pops.pit
+dev.toolkit.pit
+staging.toolkit.pit
