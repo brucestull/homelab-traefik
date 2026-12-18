@@ -1,0 +1,6 @@
+# HTTPS settings for every router on :443. The certificate itself is listed in
+# dynamic/certs.yml, which ./make-certs.sh writes (not in git).
+tls:
+  options:
+    default:
+      minVersion: VersionTLS12

@@ -5,11 +5,13 @@ services:
     image: "traefik:v3.7"
     restart: unless-stopped
     ports:
-      - "80:80"            # HTTP edge (HTTPS :443 added later)
+      - "80:80"            # HTTP edge
+      - "443:443"          # HTTPS edge
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock:ro"   # read-only discovery
       - "./traefik.yml:/etc/traefik/traefik.yml:ro"       # static config
       - "./dynamic:/etc/traefik/dynamic:ro"               # file-provider routes
+      - "./certs:/etc/traefik/certs:ro"                   # HTTPS certificate (make-certs.sh)
     networks:
       - edge
 

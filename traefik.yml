@@ -4,6 +4,10 @@
 entryPoints:
   web:
     address: ":80"
+  websecure:
+    address: ":443"
+    http:
+      tls: {}                 # every router on :443 uses the certificate from ./make-certs.sh
 
 providers:
   docker:
