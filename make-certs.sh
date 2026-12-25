@@ -3,8 +3,12 @@
 #
 #   ./make-certs.sh
 #
-# First run: creates the CA in ca/ (kept here, never in git, never mounted into
-# Traefik). Every run: issues a fresh server certificate for the names in
+# Run it only on the host that holds the CA (HORROR-POPS). Other hosts get their
+# certificate from that CA with ./host-cert.sh.
+#
+# ./make-certs.sh --new-ca creates the CA in ca/ (kept here, never in git, never
+# mounted into Traefik). Needed once: every device would have to install and trust
+# a new one. Every run: issues a fresh server certificate for the names in
 # cert-names.txt into certs/, which Traefik picks up by itself.
 #
 # The CA can only sign .pit names and 192.168.1.x addresses (name constraints),
@@ -18,6 +22,12 @@ mkdir -p ca certs
 CA_KEY=ca/homelab-pit-ca.key
 CA_CRT=ca/homelab-pit-ca.crt
 
+if [ ! -f "$CA_KEY" ] && [ "${1:-}" != "--new-ca" ]; then
+  echo "STOPPED: there is no CA in $PWD/ca, and your devices would not trust a new one." >&2
+  echo "Restore ca/ from a backup, or use ./host-cert.sh if the CA is on another host." >&2
+  echo "Only for a brand-new CA: ./make-certs.sh --new-ca" >&2
+  exit 1
+fi
 if [ ! -f "$CA_KEY" ]; then
   echo "Creating the private CA (one time)..."
   openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes \
