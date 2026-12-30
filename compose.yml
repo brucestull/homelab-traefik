@@ -8,9 +8,9 @@ services:
       - "80:80"            # HTTP edge
       - "443:443"          # HTTPS edge
     environment:
-      # Name of the dashboard page, or "off" for none (set it in .env). Only one
-      # host can have traefik.pit.
-      DASHBOARD_HOST: "${DASHBOARD_HOST:-traefik.pit}"
+      # Name of the dashboard page, set in .env on each host: traefik.<host name>.pit
+      # Without it, or with "off", this host has no dashboard.
+      DASHBOARD_HOST: "${DASHBOARD_HOST:-off}"
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock:ro"   # read-only discovery
       - "./traefik.yml:/etc/traefik/traefik.yml:ro"       # static config
